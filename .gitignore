@@ -1,0 +1,51 @@
+# Secrets and environment files (only the .env.example templates are committed)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secrets/
+payment_details.txt
+
+# Dependencies and builds
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+.trigger/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Data, databases, logs and exports (never commit customer or business data)
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+data/private/
+*.csv
+*.xlsx
+*.xls
+*.docx
+*.pdf
+.eval/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,258 @@
+.wrapper {
+  min-height: 100vh;
+  padding-top: 90px;
+  padding-bottom: var(--space-16);
+}
+
+.header {
+  margin-bottom: var(--space-8);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: var(--space-4);
+  transition: color var(--transition-fast);
+}
+
+.backLink:hover { color: var(--gold-400); }
+
+.title { margin-bottom: 0; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* ── Form ─────────────────────────────────────────────────── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.formCard {
+  padding: var(--space-6);
+}
+
+.formTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: var(--space-6);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.termsLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.termsLabel input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold-500);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.termsLabel a {
+  color: var(--gold-600);
+}
+
+.payBtn {
+  width: 100%;
+  justify-content: center;
+  gap: var(--space-3);
+  font-size: 1rem;
+}
+
+.paystackNote {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  line-height: 1.5;
+}
+
+/* ── Summary ──────────────────────────────────────────────── */
+.orderSummary {
+  position: sticky;
+  top: 90px;
+  padding: var(--space-6);
+}
+
+.summaryTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: var(--space-5);
+}
+
+.orderItems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.orderItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.orderItemInfo { min-width: 0; }
+
+.orderItemName {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.orderItemQty {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.orderItemPrice {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.orderTotals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.orderRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.orderDivider {
+  height: 1px;
+  background: var(--border);
+  margin: var(--space-4) 0;
+}
+
+.orderTotal {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.totalAmt {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+/* ── Empty ────────────────────────────────────────────────── */
+.emptyState {
+  text-align: center;
+  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .orderSummary { position: static; }
+}
+
+@media (max-width: 600px) {
+  .row { grid-template-columns: 1fr; }
+}
+
+/* ── Pick up or delivery ─────────────────────────────────── */
+.fieldHint {
+  margin-top: var(--space-1);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fulfilment {
+  margin-top: var(--space-6);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.fulfilment legend {
+  float: left;
+  width: 100%;
+}
+
+.option {
+  clear: both;
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  border: 2px solid var(--border-hover);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  cursor: pointer;
+}
+
+.option input {
+  margin-top: 4px;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--gold-500);
+  flex-shrink: 0;
+}
+
+.option strong {
+  display: block;
+  color: var(--text-primary);
+}
+
+.option small {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.optionActive {
+  border-color: #111111;
+}
+
+.deliveryFields {
+  margin-top: var(--space-4);
+}
+
+.summaryNote {
+  margin-top: var(--space-2);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}

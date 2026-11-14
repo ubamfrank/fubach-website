@@ -1,0 +1,64 @@
+/* Visible on phones only */
+.bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #ffffff;
+    border-top: 2px solid #111111;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #111111;
+    text-decoration: none;
+  }
+
+  .item + .item {
+    border-left: 1px solid var(--border-hover);
+  }
+
+  .item:hover {
+    color: #111111;
+  }
+
+  .whatsapp {
+    background: var(--gold-500);
+  }
+
+  .cartIcon {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .count {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 0.65rem;
+    line-height: 18px;
+    text-align: center;
+  }
+}

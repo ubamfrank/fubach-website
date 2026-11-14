@@ -1,0 +1,18 @@
+# Run from the fubach-store folder on the VPS:
+#   docker compose -f deploy/docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# Only the store runs in Docker. HTTPS is handled by the HOST Caddy (apt), which already owns
+# ports 80/443 for Zim; it proxies fubachventure.com to 127.0.0.1:3000 (see deploy/Caddyfile).
+services:
+  fubach-store:
+    build:
+      context: ..
+      args:
+        NEXT_PUBLIC_SITE_URL: https://${DOMAIN}
+        NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY: ${NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY}
+    image: fubach-store:prod
+    env_file: ../.env.production   # secrets live only on the server
+    ports:
+      - "127.0.0.1:3000:3000"      # loopback only: reachable by the host Caddy, never the internet
+    mem_limit: 1g                  # 1-CPU / 4 GB box shared with Zim and the Telegram bridge
+    restart: unless-stopped

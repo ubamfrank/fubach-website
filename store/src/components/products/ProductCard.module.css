@@ -1,0 +1,133 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeUp 0.5s ease both;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--border-gold);
+}
+
+/* ── Image ────────────────────────────────────────────────── */
+.imageWrap {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  display: block;
+  background: var(--bg-secondary);
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    rgba(242,106,27,0.04) 0%,
+    rgba(242,106,27,0.02) 50%,
+    rgba(242,106,27,0.06) 100%
+  );
+  transition: transform var(--transition-slow);
+}
+
+.card:hover .imagePlaceholder { transform: scale(1.05); }
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    rgba(0,0,0,0.3) 100%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.card:hover .imageOverlay { opacity: 1; }
+
+.availBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+.catBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+}
+
+/* ── Body ─────────────────────────────────────────────────── */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  flex: 1;
+}
+
+.nameLink {
+  text-decoration: none;
+}
+
+.name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin: 0;
+  transition: color var(--transition-fast);
+}
+
+.nameLink:hover .name { color: var(--gold-400); }
+
+.desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.unit {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  letter-spacing: 0.02em;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.actionBtn {
+  width: 100%;
+  margin-top: var(--space-3);
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .availBadge { top: auto; bottom: 10px; }
+  .catBadge { max-width: calc(100% - 20px); }
+}
+
+@media (max-width: 768px) {
+  .nameLink { display: block; padding: 8px 0; }
+}

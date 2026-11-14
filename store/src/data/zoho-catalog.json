@@ -1,0 +1,161 @@
+{
+ "_source": "SAMPLE data for this showcase. Product names, prices and categories mirror the public shop; IDs are fake. The live site reads Zoho Books.",
+ "items": [
+  {
+   "id": "9000000000000000001",
+   "item_id": "9000000000000000001",
+   "name": "Aliko Gips Cement",
+   "description": "",
+   "price": 9500,
+   "sku": "",
+   "unit": "Bags",
+   "category": "pop-screeding",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000002",
+   "item_id": "9000000000000000002",
+   "name": "Best P.O.P Paint",
+   "description": "",
+   "price": 8500,
+   "sku": "",
+   "unit": "piece",
+   "category": "paints",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000003",
+   "item_id": "9000000000000000003",
+   "name": "Fibre Filas 8 Bundles (100kg)",
+   "description": "",
+   "price": 4000,
+   "sku": "",
+   "unit": "kg",
+   "category": "accessories",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000004",
+   "item_id": "9000000000000000004",
+   "name": "GLOVA PAINT NEW (BLACK)",
+   "description": "",
+   "price": 9000,
+   "sku": "",
+   "unit": "Buckets",
+   "category": "paints",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000005",
+   "item_id": "9000000000000000005",
+   "name": "GLOVA PAINT WHITE",
+   "description": "",
+   "price": 9500,
+   "sku": "",
+   "unit": "Buckets",
+   "category": "paints",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000006",
+   "item_id": "9000000000000000006",
+   "name": "METRO BOND (BIG) 10KG",
+   "description": "",
+   "price": 25000,
+   "sku": "",
+   "unit": "Buckets",
+   "category": "accessories",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000007",
+   "item_id": "9000000000000000007",
+   "name": "METRO BOND (SMALL) 5KG",
+   "description": "",
+   "price": 12500,
+   "sku": "",
+   "unit": "Buckets",
+   "category": "accessories",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000008",
+   "item_id": "9000000000000000008",
+   "name": "METRO PAINT (BIG) 20 LITRES",
+   "description": "",
+   "price": 7000,
+   "sku": "",
+   "unit": "Buckets",
+   "category": "paints",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000009",
+   "item_id": "9000000000000000009",
+   "name": "METRO PAINT (SMALL) 4 LITRES",
+   "description": "",
+   "price": 2500,
+   "sku": "",
+   "unit": "Buckets",
+   "category": "paints",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000010",
+   "item_id": "9000000000000000010",
+   "name": "POP CEMENT NEW (WHITE GIPS) 40kg",
+   "description": "",
+   "price": 9000,
+   "sku": "",
+   "unit": "Bags",
+   "category": "pop-screeding",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000011",
+   "item_id": "9000000000000000011",
+   "name": "TITAN 40 ADMIXTURE 500G - WaterProof Cement",
+   "description": "",
+   "price": 1000,
+   "sku": "",
+   "unit": "Bags",
+   "category": "accessories",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000012",
+   "item_id": "9000000000000000012",
+   "name": "TOP BOND 5KG",
+   "description": "",
+   "price": 18000,
+   "sku": "",
+   "unit": "Buckets",
+   "category": "accessories",
+   "image": null,
+   "available": true
+  },
+  {
+   "id": "9000000000000000013",
+   "item_id": "9000000000000000013",
+   "name": "TOP BOND NEW (10Kg)",
+   "description": "",
+   "price": 33000,
+   "sku": "",
+   "unit": "Buckets",
+   "category": "accessories",
+   "image": null,
+   "available": true
+  }
+ ]
+}

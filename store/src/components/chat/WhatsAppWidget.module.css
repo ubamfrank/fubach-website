@@ -1,0 +1,80 @@
+.wrapper {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.tooltip {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-lg);
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  animation: fadeUp 0.3s ease both;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  background: #25d366;
+  border-radius: var(--radius-full);
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4), 0 2px 8px rgba(37, 211, 102, 0.2);
+  animation: scaleIn 0.4s var(--transition-spring) both;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5), 0 4px 12px rgba(37, 211, 102, 0.3);
+  color: white;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: #25d366;
+  animation: pulse-whatsapp 2.5s ease-out infinite;
+}
+
+@keyframes pulse-whatsapp {
+  0%   { opacity: 0.6; transform: scale(1); }
+  70%  { opacity: 0;   transform: scale(1.6); }
+  100% { opacity: 0;   transform: scale(1.6); }
+}
+
+@media (max-width: 480px) {
+  .wrapper { bottom: 20px; right: 16px; }
+  .btn { width: 52px; height: 52px; }
+}
+
+/* Phones use the bottom action bar instead */
+@media (max-width: 768px) {
+  .wrapper { display: none; }
+}
+
+/* Keep the logo above the animated pulse ring */
+.btn svg {
+  position: relative;
+  z-index: 1;
+}

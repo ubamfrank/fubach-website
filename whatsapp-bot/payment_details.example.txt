@@ -1,0 +1,3 @@
+Bank name: <BANK>
+Account name: <NAME>
+Account number: <NUMBER>

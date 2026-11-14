@@ -1,0 +1,125 @@
+.wrapper {
+  padding: calc(70px + var(--space-12)) 0 var(--space-20);
+}
+
+.column {
+  max-width: 760px;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.updated {
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.intro {
+  margin-top: var(--space-6);
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+}
+
+.body {
+  margin-top: var(--space-8);
+}
+
+.body h2 {
+  margin: var(--space-10) 0 var(--space-3);
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.body p,
+.body li {
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.body p + p {
+  margin-top: var(--space-4);
+}
+
+.body ul,
+.body ol {
+  margin: var(--space-3) 0 0 var(--space-6);
+}
+
+.body li + li {
+  margin-top: var(--space-2);
+}
+
+.body a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.body details {
+  border-top: 2px solid #111111;
+  padding: var(--space-4) 0;
+}
+
+.body details:last-of-type {
+  border-bottom: 2px solid #111111;
+}
+
+.body summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #111111;
+}
+
+.body details p {
+  margin-top: var(--space-3);
+}
+
+.table {
+  width: 100%;
+  margin-top: var(--space-4);
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  text-align: left;
+  border-bottom: 1px solid var(--border-hover);
+  color: var(--text-secondary);
+}
+
+.table th {
+  color: #111111;
+}
+
+@media (max-width: 768px) {
+  .body summary { padding: 8px 0; }
+}
+
+.body h3 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: 1.1rem;
+}
+
+.body table {
+  width: 100%;
+  margin-top: var(--space-4);
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.body th,
+.body td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border, #e5e5e5);
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.body th {
+  color: inherit;
+  font-weight: 700;
+}

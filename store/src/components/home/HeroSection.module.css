@@ -1,0 +1,103 @@
+/* Hero: white page, black type, one orange bar. No photo, gradient or animation. */
+
+.hero {
+  background: var(--bg-primary);
+  padding: calc(70px + var(--space-12)) 0 var(--space-12);
+}
+
+.content {
+  max-width: 1100px;
+}
+
+.headline {
+  font-size: clamp(2.4rem, 7.5vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #111111;
+  max-width: 14ch;
+}
+
+.bar {
+  display: block;
+  width: 7.5rem;
+  height: 0.75rem;
+  margin: var(--space-6) 0 var(--space-6);
+  background: var(--gold-500);
+}
+
+.sub {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 52ch;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+/* Trade-counter strip: ruled cells, black lines */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: var(--space-12);
+  border-top: 2px solid #111111;
+  border-bottom: 2px solid #111111;
+}
+
+.fact {
+  padding: var(--space-5) var(--space-5) var(--space-5) 0;
+}
+
+.fact + .fact {
+  padding-left: var(--space-5);
+  border-left: 2px solid #111111;
+}
+
+.factValue {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+
+.factLabel {
+  margin-top: var(--space-1);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding: calc(70px + var(--space-8)) 0 var(--space-8);
+  }
+
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fact,
+  .fact + .fact {
+    padding: var(--space-4) var(--space-4) var(--space-4) 0;
+    border-left: 0;
+  }
+
+  .fact:nth-child(even) {
+    padding-left: var(--space-4);
+    border-left: 2px solid #111111;
+  }
+
+  .fact:nth-child(n + 3) {
+    border-top: 2px solid #111111;
+  }
+
+  .ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

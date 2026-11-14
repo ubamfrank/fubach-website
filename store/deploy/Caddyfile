@@ -1,0 +1,24 @@
+# Site block for the HOST Caddy (/etc/caddy/Caddyfile on the VPS), added BELOW the existing
+# Zim bot block, which must stay as it is.
+# Caddy gets the HTTPS certificate by itself once the DNS A records point at the VPS.
+
+fubachventure.com {
+	encode zstd gzip
+	request_body {
+		max_size 1MB
+	}
+	reverse_proxy 127.0.0.1:3000
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+		-X-Powered-By
+	}
+}
+
+www.fubachventure.com {
+	redir https://fubachventure.com{uri} permanent
+}
+
+# Zim WhatsApp bot (later): bot.fubachventure.com { reverse_proxy 127.0.0.1:8000 }
