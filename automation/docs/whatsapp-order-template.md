@@ -31,6 +31,7 @@ Hello {{1}}, thank you for shopping with Fubach Venture. Your payment is in. Inv
 The worker fills `{{4}}` with one of these (from `fulfilmentMessage` in `src/zoho-order.ts`):
 
 - Delivery: `We will message you here to agree the delivery price and time. You pay the driver on delivery.`
+- Free delivery (Ajah, ₦1,000,000 or more): `Your delivery is free. We will message you here to agree the delivery time.`
 - Pickup: `Your order will be ready to collect at our shop, 1 Sample Street, Ajah, Lagos. We will tell you when.`
 
 Example of what the customer sees:

@@ -3,6 +3,7 @@
  * Pure functions (Node crypto only) so they are unit tested with `npm test`.
  */
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { qualifiesForFreeDelivery } from './order.js';
 
 const REFERENCE_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
 
@@ -81,6 +82,10 @@ export function checkPaidTransaction(txn, { secret, now = Date.now(), reference 
     return { ok: false, reason: `Payment is too old to record automatically (outside the ${RECORD_WINDOW_MS / 86400000}-day window)` };
   }
 
+  // Worked out again from the signed cart and address, never read from meta.freeDelivery
+  // (that field is not covered by the signature).
+  const subtotal = cartItems.reduce((sum, l) => sum + Number(l.price) * Number(l.quantity), 0);
+
   return {
     ok: true,
     payload: {
@@ -89,6 +94,7 @@ export function checkPaidTransaction(txn, { secret, now = Date.now(), reference 
       paystackRef: txn.reference,
       amount: txn.amount / 100,
       paidAt: txn.paid_at || new Date().toISOString(),
+      freeDelivery: qualifiesForFreeDelivery(subtotal, meta.customer),
     },
   };
 }

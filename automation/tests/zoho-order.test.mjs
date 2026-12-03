@@ -339,3 +339,34 @@ test('refuses an order with no items or no customer email', async () => {
   await assert.rejects(recordOrderInZoho(z.call, order({ customer: { name: 'X', email: '' } })), /manual review/i);
   assert.equal(z.calls.length, 0, 'nothing may be sent to Zoho');
 });
+
+test('delivery order: the Zoho sales order note has the address, WhatsApp number and "customer pays driver"', async () => {
+  const z = fakeZoho({ contacts: existing });
+  await recordOrderInZoho(z.call, order({ customer: deliveryBuyer, paystackRef: 'FV-DNOTE-0001' }));
+  const notes = z.db.salesorders[0].notes;
+  assert.match(notes, /Paystack ref: FV-DNOTE-0001/);
+  assert.match(notes, /DELIVERY to 1 Road, Ajah\./);
+  assert.match(notes, /WhatsApp: \+234 803 123 4567/);
+  assert.match(notes, /customer pays driver/);
+  assert.doesNotMatch(notes, /FREE/);
+});
+
+test('free delivery order: Zoho note, invoice email and WhatsApp all say free, never "pay the driver"', async () => {
+  const z = fakeZoho({ contacts: existing });
+  const wa = fakeWhatsApp();
+  await recordOrderInZoho(z.call, order({ customer: deliveryBuyer, paystackRef: 'FV-FREE-000001', freeDelivery: true }), { whatsapp: wa.whatsapp });
+  const notes = z.db.salesorders[0].notes;
+  assert.match(notes, /DELIVERY to 1 Road, Ajah\./);
+  assert.match(notes, /FREE DELIVERY: do not charge the customer/);
+  assert.doesNotMatch(notes, /pays driver|agree delivery price/);
+  assert.match(z.db.emails[0].body, /delivery is <b>free<\/b>/);
+  assert.doesNotMatch(z.db.emails[0].body, /driver|delivery price/i);
+  assert.equal(wa.sent[0].info.fulfilmentText, 'Your delivery is free. We will message you here to agree the delivery time.');
+});
+
+test('free delivery flag on a pickup order changes nothing', async () => {
+  const z = fakeZoho({ contacts: existing });
+  await recordOrderInZoho(z.call, order({ freeDelivery: true, paystackRef: 'FV-PICKUP-0001' }));
+  assert.match(z.db.salesorders[0].notes, /PICK UP/);
+  assert.doesNotMatch(z.db.salesorders[0].notes, /FREE/);
+});

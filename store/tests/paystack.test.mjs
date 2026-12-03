@@ -148,3 +148,32 @@ test('idempotency: the payload carries Paystack\'s canonical reference for the d
   const r = checkPaidTransaction(good, { ...opts, reference: 'FV-1-ABCDE' });
   assert.equal(r.payload.paystackRef, 'FV-1-ABCDE');
 });
+
+// Free delivery (Ajah, ₦1,000,000 or more) must reach the Zoho task, worked out from the signed order
+const bigAjahMeta = {
+  expected_kobo: 100000000,
+  customer: { name: 'Ada', email: 'a@b.com', phone: '08031234567', fulfilment: 'delivery', address: '12 Road, Ajah', city: 'Lagos', whatsapp: '08031234567' },
+  cartItems: [{ item_id: 'A1', name: 'Bond', price: 500000, quantity: 2 }],
+};
+const bigAjah = { ...good, reference: 'FV-FREE-0001', amount: 100000000, metadata: signedMeta('FV-FREE-0001', bigAjahMeta) };
+
+test('free delivery: an Ajah delivery order of ₦1,000,000 or more carries freeDelivery to the Zoho task', () => {
+  const r = checkPaidTransaction(bigAjah, opts);
+  assert.equal(r.ok, true);
+  assert.equal(r.payload.freeDelivery, true);
+});
+
+test('free delivery: not for small orders, pickup, or outside Ajah', () => {
+  assert.equal(checkPaidTransaction(good, opts).payload.freeDelivery, false);
+  const outside = { ...bigAjahMeta, customer: { ...bigAjahMeta.customer, address: '5 Allen Avenue, Ikeja' } };
+  assert.equal(checkPaidTransaction({ ...bigAjah, metadata: signedMeta('FV-FREE-0001', outside) }, opts).payload.freeDelivery, false);
+  const pickup = { ...bigAjahMeta, customer: { ...bigAjahMeta.customer, fulfilment: 'pickup' } };
+  assert.equal(checkPaidTransaction({ ...bigAjah, metadata: signedMeta('FV-FREE-0001', pickup) }, opts).payload.freeDelivery, false);
+});
+
+test('free delivery: a freeDelivery flag added to the metadata is ignored (it is not signed)', () => {
+  const tampered = { ...good, metadata: { ...good.metadata, freeDelivery: true } };
+  const r = checkPaidTransaction(tampered, opts);
+  assert.equal(r.ok, true);
+  assert.equal(r.payload.freeDelivery, false);
+});

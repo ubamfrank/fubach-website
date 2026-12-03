@@ -40,6 +40,8 @@ export interface PaymentPayload {
   paystackRef: string;
   amount: number;
   paidAt: string;
+  /** Free delivery within Ajah (store rule, worked out from the signed order). Missing = not free. */
+  freeDelivery?: boolean;
 }
 
 export interface RecordedOrder {
@@ -116,15 +118,19 @@ function ok(data: any, what: string): any {
 }
 
 /** One line for the Zoho order so staff know how the customer gets the goods. */
-export function fulfilmentNote(c: Customer): string {
+export function fulfilmentNote(c: Customer, freeDelivery = false): string {
   if (c.fulfilment === "pickup") return `PICK UP from shop. Phone: ${c.phone || "-"}`;
   return `DELIVERY to ${[c.address, c.city].filter(Boolean).join(", ") || "-"}. ` +
-    `WhatsApp: ${c.whatsapp || "-"} (agree delivery price; customer pays driver on delivery)`;
+    `WhatsApp: ${c.whatsapp || "-"} ` +
+    (freeDelivery
+      ? "(FREE DELIVERY: do not charge the customer; agree the time on WhatsApp)"
+      : "(agree delivery price; customer pays driver on delivery)");
 }
 
 /** One short sentence for the customer's WhatsApp confirmation: what happens next. */
-export function fulfilmentMessage(c: Customer): string {
+export function fulfilmentMessage(c: Customer, freeDelivery = false): string {
   if (c.fulfilment === "pickup") return `Your order will be ready to collect at our shop, ${SHOP.address}. We will tell you when.`;
+  if (freeDelivery) return "Your delivery is free. We will message you here to agree the delivery time.";
   return "We will message you here to agree the delivery price and time. You pay the driver on delivery.";
 }
 
@@ -225,7 +231,9 @@ export async function findOrRecordPayment(
 function invoiceEmailBody(p: PaymentPayload, invoiceNumber: string): string {
   const next = p.customer.fulfilment === "pickup"
     ? `You chose to pick up from our shop. We will tell you when your order is ready to collect at ${escapeHtml(SHOP.address)}.`
-    : "You chose delivery. We will message you on WhatsApp to agree the delivery price and time. You pay the driver after delivery.";
+    : p.freeDelivery
+      ? "You chose delivery, and your delivery is <b>free</b>. We will message you on WhatsApp to agree the delivery time."
+      : "You chose delivery. We will message you on WhatsApp to agree the delivery price and time. You pay the driver after delivery.";
   return [
     `Dear ${escapeHtml(p.customer.name)},`,
     `Thank you for your order. We have received your payment of <b>${naira(p.amount)}</b> (Paystack reference ${escapeHtml(p.paystackRef)}).`,
@@ -279,7 +287,7 @@ export async function notifyWhatsApp(
   let r: { sent: boolean; skipped?: boolean; id?: string; to?: string; problem?: string };
   try {
     r = await send(p.customer.whatsapp, {
-      name: p.customer.name, invoiceNumber, amountText: naira(p.amount), ref: p.paystackRef, fulfilmentText: fulfilmentMessage(p.customer),
+      name: p.customer.name, invoiceNumber, amountText: naira(p.amount), ref: p.paystackRef, fulfilmentText: fulfilmentMessage(p.customer, p.freeDelivery === true),
     });
   } catch (e: any) {
     return { status: "failed", problem: String(e?.message || e) };
@@ -303,7 +311,7 @@ export async function recordOrderInZoho(
   }
 
   const customerId = await findOrCreateCustomer(call, p.customer);
-  const salesOrderId = await findOrCreateSalesOrder(call, customerId, p.cartItems, p.paystackRef, p.paidAt, fulfilmentNote(p.customer));
+  const salesOrderId = await findOrCreateSalesOrder(call, customerId, p.cartItems, p.paystackRef, p.paidAt, fulfilmentNote(p.customer, p.freeDelivery === true));
   const invoiceId = await findOrCreateInvoice(call, salesOrderId, p.amount, p.paystackRef);
 
   const paymentId = await findOrRecordPayment(call, customerId, invoiceId, p.amount, p.paystackRef, p.paidAt);
